@@ -2,12 +2,12 @@
 
 API 규격(https://docs.typesafe.ai — aimlapi 경유 시 https://docs.aimlapi.com/api-references/decision-models/typesafe/jev):
   POST {base}{path}   Authorization: Bearer <key>
-    TypeSafe 직접: https://api.typesafe.ai/v1/systemone, model=jev-latest | aimlapi: https://api.aimlapi.com/v1/decisions, model=typesafe/jev-1.14
+    TypeSafe 직접: https://api.typesafe.ai/v1/systemone, model=jev-1.14.0(버전 고정, 별칭 jev-latest도 가능) | aimlapi: https://api.aimlapi.com/v1/decisions, model=typesafe/jev-1.14
   요청  {"model", "state", "questions": {키: {"type": noul|choice|score, "instructions", "criteria"}}}
   응답  {"model", "answers": {키: {"type":"noul","noul":p} | {"type":"choice","choice","confidence","probabilities"}
                               | {"type":"score","score","confidence","legend","probabilities"}}, "usage"}
-한 요청 안의 질문끼리 서로의 답을 참고하는지는 공개 문서에 적혀 있지 않다. 그래서 보수적으로,
-앞 판정에 기대는 질문은 호출 쪽(service)에서 요청을 나눈다.
+공식 문서상 한 요청 안의 질문은 같은 state에 대해 병렬로, 서로 격리되어 평가된다(서로의 답을 보지 않는다).
+그래서 앞 판정에 기대는 질문은 호출 쪽(service)에서 요청을 나누고 앞 결과를 다음 요청의 state에 넣는다.
 """
 from __future__ import annotations
 
@@ -77,7 +77,8 @@ class JevProvider:
                 try:
                     r = await c.post(self.url, json=payload, headers={"Authorization": f"Bearer {self.key}",
                                                                       "Content-Type": "application/json"})
-                    if r.status_code in (429, 500, 502, 503, 504):
+                    # 429 속도 제한, 529 일시 과부하(TypeSafe 문서상 재시도 대상), 5xx 게이트웨이 오류
+                    if r.status_code in (429, 500, 502, 503, 504, 529):
                         raise DecisionError(f"Jev 일시 오류 HTTP {r.status_code}: {r.text[:200]}")
                     if r.status_code >= 400:
                         # 4xx는 재시도해도 같으므로 바로 실패

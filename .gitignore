@@ -17,6 +17,7 @@ ai-server/.venv/
 # IDE·도구
 .idea/
 .vscode/
-.claude/
+.claude/*
+!.claude/skills/
 *.iml
 .DS_Store

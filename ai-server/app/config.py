@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # TypeSafe 직접 API(https://docs.typesafe.ai). aimlapi 경유: base=https://api.aimlapi.com, path=/v1/decisions, model=typesafe/jev-1.14
     jev_base_url: str = "https://api.typesafe.ai"
     jev_path: str = "/v1/systemone"
-    jev_model: str = "jev-latest"                    # 직접 API는 jev-latest·jev-preview만 제공. 실제 버전은 응답 model(예: jev-1.14.0)로 기록
+    jev_model: str = "jev-1.14.0"                    # 버전 고정(정답 세트·확신도 기준을 이 버전으로 잼). 별칭 jev-latest는 움직인다
     jev_timeout_seconds: float = 30.0
 
     openai_api_key: str = ""
