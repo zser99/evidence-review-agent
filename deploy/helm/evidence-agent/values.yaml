@@ -32,8 +32,9 @@ config:
   seedDemoUsers: true                     # 데모 계정 생성. 실제 운영에서는 false
   jwtTtlMinutes: 480
   decisionProvider: auto                  # auto | jev | openai | local
-  jevBaseUrl: https://api.aimlapi.com
-  jevModel: typesafe/jev-1.14             # 임계값을 보정한 버전에 고정
+  jevBaseUrl: https://api.typesafe.ai     # aimlapi 경유: https://api.aimlapi.com + /v1/decisions + typesafe/jev-1.14
+  jevPath: /v1/systemone
+  jevModel: jev-latest                    # 직접 API는 버전 고정 불가. 응답의 실제 버전(model)이 바뀌면 검증을 다시 돌린다
   openaiChatModel: gpt-4o-mini
   universityApiUrl: ""                    # 대학알리미 OpenAPI URL 템플릿({name}, {key})
 

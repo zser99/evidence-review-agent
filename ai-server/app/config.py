@@ -21,9 +21,10 @@ class Settings(BaseSettings):
     # --- 결정 모델 ---
     decision_provider: str = "auto"                  # auto | jev | openai | local
     jev_api_key: str = ""
-    jev_base_url: str = "https://api.aimlapi.com"
-    jev_path: str = "/v1/decisions"
-    jev_model: str = "typesafe/jev-1.14"             # 임계값을 보정한 버전에 고정(pin)
+    # TypeSafe 직접 API(https://docs.typesafe.ai). aimlapi 경유: base=https://api.aimlapi.com, path=/v1/decisions, model=typesafe/jev-1.14
+    jev_base_url: str = "https://api.typesafe.ai"
+    jev_path: str = "/v1/systemone"
+    jev_model: str = "jev-latest"                    # 직접 API는 jev-latest·jev-preview만 제공. 실제 버전은 응답 model(예: jev-1.14.0)로 기록
     jev_timeout_seconds: float = 30.0
 
     openai_api_key: str = ""

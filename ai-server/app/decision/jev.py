@@ -1,11 +1,13 @@
 """TypeSafe Jev 결정 모델 클라이언트.
 
-API 규격(https://docs.aimlapi.com/api-references/decision-models/typesafe/jev):
-  POST {base}/v1/decisions   Authorization: Bearer <key>
+API 규격(https://docs.typesafe.ai — aimlapi 경유 시 https://docs.aimlapi.com/api-references/decision-models/typesafe/jev):
+  POST {base}{path}   Authorization: Bearer <key>
+    TypeSafe 직접: https://api.typesafe.ai/v1/systemone, model=jev-latest | aimlapi: https://api.aimlapi.com/v1/decisions, model=typesafe/jev-1.14
   요청  {"model", "state", "questions": {키: {"type": noul|choice|score, "instructions", "criteria"}}}
   응답  {"model", "answers": {키: {"type":"noul","noul":p} | {"type":"choice","choice","confidence","probabilities"}
                               | {"type":"score","score","confidence","legend","probabilities"}}, "usage"}
-한 요청 안의 질문들은 서로의 답을 볼 수 없으므로, 앞 판정에 기대는 질문은 호출 쪽(service)에서 요청을 나눈다.
+한 요청 안의 질문끼리 서로의 답을 참고하는지는 공개 문서에 적혀 있지 않다. 그래서 보수적으로,
+앞 판정에 기대는 질문은 호출 쪽(service)에서 요청을 나눈다.
 """
 from __future__ import annotations
 
